@@ -1,0 +1,6 @@
+node_modules/
+.claude/
+*.local
+__pycache__/
+*.pyc
+target/

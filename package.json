@@ -1,0 +1,12 @@
+{
+  "name": "lasso",
+  "version": "1.0.0",
+  "description": "Regex workbench with its own step-by-step engine: debugger, explanations, railroad diagrams and ReDoS testing",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test",
+    "start": "python -m http.server 8797 --bind 127.0.0.1"
+  },
+  "license": "MIT"
+}

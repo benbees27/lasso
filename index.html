@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>lasso · regex workbench and debugger</title>
+<meta name="description" content="Write, test, explain and debug JavaScript regular expressions. Step through every backtrack, see a railroad diagram, and find catastrophic-backtracking (ReDoS) bugs before they reach production.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2315141a'/%3E%3Cellipse cx='17' cy='12' rx='9' ry='6' fill='none' stroke='%23a99cf5' stroke-width='2.4'/%3E%3Cpath d='M11 16c-2 4-3 7-6 10' fill='none' stroke='%23a99cf5' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><ellipse cx="17" cy="12" rx="9" ry="6" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M11 16c-2 4-3 7-6 10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <span>lasso</span>
+    </div>
+    <div class="menu-wrap">
+      <button id="btn-lib" aria-haspopup="menu" aria-expanded="false">Library <span aria-hidden="true">▾</span></button>
+      <div class="menu" id="menu-lib" role="menu" hidden></div>
+    </div>
+    <div class="grow"></div>
+    <button id="btn-share" title="Copy a link containing this pattern and test text">Share link</button>
+    <button id="btn-theme" class="icon" title="Light or dark theme" aria-label="Toggle theme">◐</button>
+    <button id="btn-help" class="icon" title="Keyboard shortcuts (?)" aria-label="Help">?</button>
+  </header>
+
+  <section class="patbar" aria-label="Pattern">
+    <span class="slash" aria-hidden="true">/</span>
+    <div class="pat-wrap">
+      <div class="pat-hl" id="pat-hl" aria-hidden="true"></div>
+      <input id="pat" class="pat-input" spellcheck="false" autocomplete="off" aria-label="Regular expression" placeholder="type a regular expression">
+    </div>
+    <span class="slash" aria-hidden="true">/</span>
+    <div class="flags" id="flags" role="group" aria-label="Flags"></div>
+    <div class="pat-status" id="pat-status" aria-live="polite"></div>
+  </section>
+  <div class="pat-error" id="pat-error" hidden></div>
+
+  <main class="work">
+    <section class="text-pane" aria-label="Test text">
+      <div class="pane-head"><span>TEST TEXT</span><span class="muted" id="text-info"></span><div class="grow"></div><button class="small ghost" id="btn-clear-text">Clear</button></div>
+      <div class="editor">
+        <div class="backdrop" id="backdrop" aria-hidden="true"></div>
+        <textarea id="text" spellcheck="false" aria-label="Test text" placeholder="Paste text to test the pattern against"></textarea>
+      </div>
+    </section>
+    <section class="side" aria-label="Tools">
+      <nav class="tabs" role="tablist" id="tabs"></nav>
+      <div class="tab-body" id="tab-body" role="tabpanel"></div>
+    </section>
+  </main>
+
+  <footer class="status" id="status" aria-live="polite"></footer>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<dialog id="dlg"></dialog>
+</body>
+</html>
