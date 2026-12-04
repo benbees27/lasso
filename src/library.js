@@ -35,10 +35,10 @@ export const LIBRARY = [
     note: 'A lookbehind requires the $ without including it in the match.', text: 'Was $1,299.00, now $999 (save $300.50). Not 1,299 or €5.' },
   { name: 'Unicode words (any script)', flags: 'gu', source: String.raw`\p{L}+(?:['’-]\p{L}+)*`,
     note: 'Unicode property escapes match letters in every script.', text: "Café, naïve, Ελληνικά, 日本語, don't, mother-in-law" },
-  { name: '⚠ Catastrophic: nested repetition', flags: '', source: String.raw`^(a+)+$`,
+  { name: 'Catastrophic: nested repetition', flags: '', source: String.raw`^(a+)+$`,
     note: 'Classic ReDoS: open the Safety tab to watch the work double with each extra "a".', text: 'aaaaaaaaaaaaaaaaaaaaaaa!' },
-  { name: '⚠ Catastrophic: words and spaces', flags: '', source: String.raw`^(\w+\s?)*$`,
+  { name: 'Catastrophic: words and spaces', flags: '', source: String.raw`^(\w+\s?)*$`,
     note: 'Looks innocent, explodes on a long line that ends in a symbol.', text: 'this pattern is a well known trap for long lines!' },
-  { name: '⚠ Slow: overlapping runs', flags: '', source: String.raw`^\d+\d+x$`,
+  { name: 'Slow: overlapping runs', flags: '', source: String.raw`^\d+\d+x$`,
     note: 'Quadratic rather than exponential, but still dangerous on long inputs.', text: '12345678901234567890' },
 ];

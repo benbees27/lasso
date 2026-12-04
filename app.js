@@ -372,11 +372,11 @@ function stepView(i, progs) {
   let attempt = 0;
   for (let k = i; k >= 0; k--) if (dbg.trace[k].k === 'start') { attempt = dbg.trace[k].pos; break; }
   const node = e.k === 'start' ? null : ins?.node;
-  const patStrip = h('div', { class: 'strip' }, h('span', { class: 'lbl', text: 'PATTERN' }));
+  const patStrip = h('div', { class: 'strip' }, h('span', { class: 'lbl', text: 'Pattern' }));
   if (node) patStrip.append(src.slice(0, node.start), h('span', { class: 'cur', text: src.slice(node.start, node.end) || ' ' }), src.slice(node.end));
   else patStrip.append(src);
   const lo = Math.max(0, Math.min(attempt, e.pos) - 40), hi = Math.min(text.length, Math.max(attempt, e.pos) + 60);
-  const inStrip = h('div', { class: 'strip' }, h('span', { class: 'lbl', text: `TEXT ${lo ? `(from ${lo})` : ''}` }));
+  const inStrip = h('div', { class: 'strip' }, h('span', { class: 'lbl', text: `Text${lo ? ` (from ${lo})` : ''}` }));
   const a = Math.min(attempt, e.pos), b = Math.max(attempt, e.pos);
   const shown = (s) => s.replace(/\n/g, '↵').replace(/\t/g, '→');
   inStrip.append(shown(text.slice(lo, a)));
@@ -406,7 +406,7 @@ function stepView(i, progs) {
     });
   });
   requestAnimationFrame(() => { if (onEl && list.isConnected) list.scrollTop = onEl.offsetTop - list.clientHeight / 2; });
-  return [patStrip, inStrip, info, h('div', { class: 'sec-head', text: 'COMPILED PROGRAM' }), list];
+  return [patStrip, inStrip, info, h('div', { class: 'sec-head', text: 'Compiled program' }), list];
 }
 
 function depthChart(trace, slider) {
@@ -423,7 +423,7 @@ function depthChart(trace, slider) {
   slider.addEventListener('input', place);
   svg.append(cur);
   svg.addEventListener('click', (e) => { const r = svg.getBoundingClientRect(); slider.value = String(Math.round(((e.clientX - r.left) / r.width) * (n - 1))); slider.dispatchEvent(new Event('input')); });
-  return h('div', { class: 'sec' }, h('div', { class: 'sec-head', text: `BACKTRACK STACK DEPTH (max ${maxSp}) · click to jump` }), svg);
+  return h('div', { class: 'sec' }, h('div', { class: 'sec-head', text: `Backtrack stack depth, max ${maxSp} · click to jump` }), svg);
 }
 
 // ---------- safety ----------
@@ -440,7 +440,7 @@ function renderSafety() {
     return h('p', { class: 'desc', text: 'Measuring how the work grows with longer inputs…' });
   }
   const v = analysis.verdict;
-  const out = [h('div', { class: `verdict ${v.kind}` }, h('span', { class: 'badge', text: { linear: 'SAFE', polynomial: 'SLOW', exponential: 'DANGEROUS' }[v.kind] }), h('div', {}, h('div', { text: v.text }),
+  const out = [h('div', { class: `verdict ${v.kind}` }, h('span', { class: 'badge', text: { linear: 'Safe', polynomial: 'Slow', exponential: 'Dangerous' }[v.kind] }), h('div', {}, h('div', { text: v.text }),
     h('div', { class: 'hint', text: v.kind === 'linear' ? 'No input makes this pattern do disproportionate work.' : 'An attacker who controls the text can make a server spend seconds or hours on one match: a ReDoS (regular-expression denial of service).' })))];
   const series = [];
   analysis.findings.forEach((f, k) => {
@@ -448,7 +448,7 @@ function renderSafety() {
     const n = f.verdict.kind === 'exponential' ? 26 : 3000;
     const attack = f.attack.prefix + f.attack.pump.repeat(n) + f.attack.suffix;
     out.push(h('div', { class: 'finding' },
-      h('div', { class: 'sec-head', text: `FINDING ${k + 1} · ${f.verdict.kind.toUpperCase()}` }),
+      h('div', { class: 'sec-head', text: `Finding ${k + 1} · ${f.verdict.kind}` }),
       hoverable(h('p', {}, h('code', { text: state.source.slice(f.node.start, f.node.end) })), f.node.start, f.node.end),
       h('p', { class: 'desc', text: f.message }),
       h('p', { class: 'hint', text: `Attack: ${JSON.stringify(f.attack.prefix)} + ${JSON.stringify(f.attack.pump)} × n + ${JSON.stringify(f.attack.suffix)}. ${f.verdict.text}` }),
@@ -457,11 +457,11 @@ function renderSafety() {
   if (analysis.baseline) series.push({ name: 'longest repetition', points: analysis.baseline.points });
   if (!analysis.findings.length) out.push(h('p', { class: 'desc', text: analysis.baseline ? 'No risky shapes found (no nested or overlapping repetition). The measurement below confirms linear growth.' : 'This pattern has no unbounded repetition.' }));
   if (customSeries) series.push(customSeries);
-  if (series.length) out.push(h('div', { class: 'sec' }, h('div', { class: 'sec-head', text: 'STEPS FOR ONE MATCH ATTEMPT VS INPUT LENGTH (LOG SCALE)' }), chart(series)));
+  if (series.length) out.push(h('div', { class: 'sec' }, h('div', { class: 'sec-head', text: 'Steps for one match attempt vs input length, log scale' }), chart(series)));
   const pre = h('input', { type: 'text', placeholder: 'prefix', 'aria-label': 'Attack prefix', style: 'width:90px' });
   const pump = h('input', { type: 'text', placeholder: 'repeat', value: analysis.findings[0]?.attack.pump || 'a', 'aria-label': 'Repeated part', style: 'width:90px' });
   const suf = h('input', { type: 'text', placeholder: 'suffix', value: '!', 'aria-label': 'Attack suffix', style: 'width:90px' });
-  out.push(h('div', { class: 'sec' }, h('div', { class: 'sec-head', text: 'YOUR OWN ATTACK STRING' }),
+  out.push(h('div', { class: 'sec' }, h('div', { class: 'sec-head', text: 'Your own attack string' }),
     h('div', { class: 'row' }, pre, h('span', { class: 'hint', text: '+' }), pump, h('span', { class: 'hint', text: '× n +' }), suf,
       h('button', { onclick: () => {
         if (!pump.value) return toast('The repeated part cannot be empty', true);
@@ -504,7 +504,7 @@ function renderReplace() {
   const result = native.replaced;
   return [h('p', { class: 'desc', text: 'Replacement text. $1 or $<name> inserts a group, $& the whole match, $` and $\' the text before and after, $$ a dollar sign.' }),
     input,
-    h('div', { class: 'sec-head', style: 'margin-top:14px', text: state.flags.includes('g') ? 'RESULT (EVERY MATCH REPLACED)' : 'RESULT (FIRST MATCH ONLY: ADD g FOR ALL)' }),
+    h('div', { class: 'sec-head', style: 'margin-top:14px', text: state.flags.includes('g') ? 'Result, every match replaced' : 'Result, first match only (add g for all)' }),
     result == null ? h('p', { class: 'hint', text: native.timeout ? 'Stopped: the pattern took too long.' : '—' }) : h('div', { class: 'strip', style: 'white-space:pre-wrap' }, result),
     result != null ? h('button', { class: 'small', onclick: () => copy(result, 'Result copied') }, 'Copy result') : null];
 }
@@ -524,7 +524,7 @@ function renderTests() {
   const passed = res.filter((r) => r.pass).length;
   return [h('p', { class: 'desc' }, 'One case per line. ', h('code', { text: '+ text' }), ' must match, ', h('code', { text: '- text' }), ' must not, ', h('code', { text: '= text' }), ' must match the whole line.'),
     ta,
-    res.length ? h('div', { class: 'sec-head', style: 'margin-top:14px', text: `${passed} OF ${res.length} PASSING` }) : null,
+    res.length ? h('div', { class: 'sec-head', style: 'margin-top:14px', text: `${passed} of ${res.length} passing` }) : null,
     h('table', { class: 'grid' }, h('tbody', {}, res.map((r) => h('tr', {},
       h('td', {}, h('span', { class: r.pass ? 'result-ok' : 'result-bad', text: r.pass ? '✓' : '✕' })),
       h('td', { text: { '+': 'should match', '-': 'should not match', '=': 'whole line' }[r.kind] }),
@@ -563,7 +563,7 @@ function renderCode() {
   const javaCode = `Pattern re = Pattern.compile(${JSON.stringify(src)}${javaFlags.length ? `, ${javaFlags.join(' | ')}` : ''});\nMatcher m = re.matcher(text);\n${f.includes('g') ? 'while (m.find()) {\n    System.out.println(m.start() + " " + m.group());\n}' : 'if (m.find()) System.out.println(m.start() + " " + m.group());'}`;
   const javaWarn = [hasProp && 'Java writes Unicode properties as \\p{L} or \\p{IsGreek}; check property names.', lookbehindVar && 'Java needs lookbehind with a bounded length.'].filter(Boolean);
   return [h('p', { class: 'desc', text: 'The same pattern for other languages, with the differences that matter flagged.' }),
-    snippet('JAVASCRIPT', js), snippet('PYTHON', pyCode, pyWarn), snippet('GO', goCode, goWarn), snippet('JAVA', javaCode, javaWarn)];
+    snippet('JavaScript', js), snippet('Python', pyCode, pyWarn), snippet('Go', goCode, goWarn), snippet('Java', javaCode, javaWarn)];
 }
 
 // ---------- chrome ----------

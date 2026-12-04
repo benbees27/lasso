@@ -108,9 +108,9 @@ input[type="text"], input[type="number"], select, textarea.plain { background: v
 .t-cls { color: var(--tok-cls); }
 .t-q { color: var(--tok-q); }
 .t-anc { color: var(--tok-anc); }
-.t-alt { color: var(--tok-alt); font-weight: 700; }
-.t-g0 { color: var(--g0); font-weight: 700; } .t-g1 { color: var(--g1); font-weight: 700; } .t-g2 { color: var(--g2); font-weight: 700; }
-.t-g3 { color: var(--g3); font-weight: 700; } .t-g4 { color: var(--g4); font-weight: 700; } .t-g5 { color: var(--g5); font-weight: 700; }
+.t-alt { color: var(--tok-alt); font-weight: 600; }
+.t-g0 { color: var(--g0); font-weight: 600; } .t-g1 { color: var(--g1); font-weight: 600; } .t-g2 { color: var(--g2); font-weight: 600; }
+.t-g3 { color: var(--g3); font-weight: 600; } .t-g4 { color: var(--g4); font-weight: 600; } .t-g5 { color: var(--g5); font-weight: 600; }
 .t-err { text-decoration: wavy underline var(--bad); text-underline-offset: 4px; }
 .t-hi { background: var(--hit); border-radius: 2px; }
 .flags { display: flex; gap: 3px; }
@@ -123,7 +123,7 @@ input[type="text"], input[type="number"], select, textarea.plain { background: v
 /* ---------- work area ---------- */
 .work { display: grid; grid-template-columns: minmax(0, 1fr) minmax(380px, 46%); min-height: 0; }
 .text-pane { display: grid; grid-template-rows: auto minmax(0, 1fr); min-height: 0; border-right: 1px solid var(--line); }
-.pane-head { display: flex; align-items: center; gap: 10px; padding: 6px 12px; font: 600 11px var(--mono); color: var(--text-3); letter-spacing: 0.4px; background: var(--panel-2); border-bottom: 1px solid var(--line); }
+.pane-head { display: flex; align-items: center; gap: 10px; padding: 6px 12px; font: 500 12px var(--mono); color: var(--text-3); background: var(--panel-2); border-bottom: 1px solid var(--line); }
 .pane-head .muted { font-weight: 400; letter-spacing: 0; }
 .editor { position: relative; min-height: 0; background: var(--panel); }
 .backdrop, #text { position: absolute; inset: 0; margin: 0; padding: 12px 14px; font: 14px/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 4; scrollbar-gutter: stable; }
@@ -146,7 +146,7 @@ input[type="text"], input[type="number"], select, textarea.plain { background: v
 .tabs .badge.warn { background: var(--warn); color: #1d1300; }
 .tab-body { overflow: auto; padding: 14px; min-height: 0; }
 .sec { margin-bottom: 18px; }
-.sec-head { font: 600 11px var(--mono); color: var(--text-3); letter-spacing: 0.4px; margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
+.sec-head { font: 500 12px var(--mono); color: var(--text-3); margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
 .desc { color: var(--text-2); margin: 0 0 10px; }
 .hint { color: var(--text-3); font-size: 12px; }
 .row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
@@ -219,7 +219,7 @@ table.grid tr.click:hover td { background: var(--panel-2); }
 
 /* safety */
 .verdict { display: flex; gap: 12px; align-items: flex-start; border: 1px solid var(--line-2); border-left-width: 4px; border-radius: 8px; padding: 10px 12px; margin-bottom: 14px; background: var(--panel-2); }
-.verdict .badge { font: 700 12px var(--mono); padding: 2px 8px; border-radius: 5px; white-space: nowrap; }
+.verdict .badge { font: 600 12px var(--mono); padding: 2px 8px; border-radius: 5px; white-space: nowrap; }
 .verdict.linear { border-left-color: var(--ok); } .verdict.linear .badge { background: var(--ok); color: #04170c; }
 .verdict.polynomial { border-left-color: var(--warn); } .verdict.polynomial .badge { background: var(--warn); color: #1d1300; }
 .verdict.exponential { border-left-color: var(--bad); } .verdict.exponential .badge { background: var(--bad); color: #fff; }
@@ -239,8 +239,8 @@ table.grid tr.click:hover td { background: var(--panel-2); }
 .snippet pre { margin: 0; font: 12px/1.55 var(--mono); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; overflow-x: auto; }
 .snippet .copy { position: absolute; top: 6px; right: 6px; }
 .warnline { color: var(--warn); font-size: 12px; margin: 4px 0; }
-.result-ok { color: var(--ok); font-weight: 700; }
-.result-bad { color: var(--bad); font-weight: 700; }
+.result-ok { color: var(--ok); font-weight: 600; }
+.result-bad { color: var(--bad); font-weight: 600; }
 
 .status { display: flex; align-items: center; gap: 16px; padding: 0 12px; background: var(--panel); border-top: 1px solid var(--line); font: 11.5px var(--mono); color: var(--text-3); white-space: nowrap; overflow: hidden; }
 .status .ok { color: var(--ok); }
